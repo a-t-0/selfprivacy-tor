@@ -290,6 +290,301 @@ class _CopyWithStubImpl$Input$AutobackupQuotasInput<TRes>
   call({int? last, int? daily, int? weekly, int? monthly, int? yearly}) => _res;
 }
 
+class Input$ImportRestoreInput {
+  factory Input$ImportRestoreInput({
+    String? settingsSnapshotId,
+    List<String>? serviceSnapshotIds,
+    List<String>? usernames,
+    bool? useBackupTor,
+    bool? continueInSameStorage,
+    bool? dailyBackups,
+  }) => Input$ImportRestoreInput._({
+    if (settingsSnapshotId != null) r'settingsSnapshotId': settingsSnapshotId,
+    if (serviceSnapshotIds != null) r'serviceSnapshotIds': serviceSnapshotIds,
+    if (usernames != null) r'usernames': usernames,
+    if (useBackupTor != null) r'useBackupTor': useBackupTor,
+    if (continueInSameStorage != null)
+      r'continueInSameStorage': continueInSameStorage,
+    if (dailyBackups != null) r'dailyBackups': dailyBackups,
+  });
+
+  Input$ImportRestoreInput._(this._$data);
+
+  factory Input$ImportRestoreInput.fromJson(Map<String, dynamic> data) {
+    final result$data = <String, dynamic>{};
+    if (data.containsKey('settingsSnapshotId')) {
+      final l$settingsSnapshotId = data['settingsSnapshotId'];
+      result$data['settingsSnapshotId'] = (l$settingsSnapshotId as String?);
+    }
+    if (data.containsKey('serviceSnapshotIds')) {
+      final l$serviceSnapshotIds = data['serviceSnapshotIds'];
+      result$data['serviceSnapshotIds'] =
+          (l$serviceSnapshotIds as List<dynamic>)
+              .map((e) => (e as String))
+              .toList();
+    }
+    if (data.containsKey('usernames')) {
+      final l$usernames = data['usernames'];
+      result$data['usernames'] = (l$usernames as List<dynamic>)
+          .map((e) => (e as String))
+          .toList();
+    }
+    if (data.containsKey('useBackupTor')) {
+      final l$useBackupTor = data['useBackupTor'];
+      result$data['useBackupTor'] = (l$useBackupTor as bool);
+    }
+    if (data.containsKey('continueInSameStorage')) {
+      final l$continueInSameStorage = data['continueInSameStorage'];
+      result$data['continueInSameStorage'] = (l$continueInSameStorage as bool);
+    }
+    if (data.containsKey('dailyBackups')) {
+      final l$dailyBackups = data['dailyBackups'];
+      result$data['dailyBackups'] = (l$dailyBackups as bool);
+    }
+    return Input$ImportRestoreInput._(result$data);
+  }
+
+  Map<String, dynamic> _$data;
+
+  String? get settingsSnapshotId => (_$data['settingsSnapshotId'] as String?);
+
+  List<String>? get serviceSnapshotIds =>
+      (_$data['serviceSnapshotIds'] as List<String>?);
+
+  List<String>? get usernames => (_$data['usernames'] as List<String>?);
+
+  bool? get useBackupTor => (_$data['useBackupTor'] as bool?);
+
+  bool? get continueInSameStorage => (_$data['continueInSameStorage'] as bool?);
+
+  bool? get dailyBackups => (_$data['dailyBackups'] as bool?);
+
+  Map<String, dynamic> toJson() {
+    final result$data = <String, dynamic>{};
+    if (_$data.containsKey('settingsSnapshotId')) {
+      final l$settingsSnapshotId = settingsSnapshotId;
+      result$data['settingsSnapshotId'] = l$settingsSnapshotId;
+    }
+    if (_$data.containsKey('serviceSnapshotIds')) {
+      final l$serviceSnapshotIds = serviceSnapshotIds;
+      result$data['serviceSnapshotIds'] = (l$serviceSnapshotIds as List<String>)
+          .map((e) => e)
+          .toList();
+    }
+    if (_$data.containsKey('usernames')) {
+      final l$usernames = usernames;
+      result$data['usernames'] = (l$usernames as List<String>)
+          .map((e) => e)
+          .toList();
+    }
+    if (_$data.containsKey('useBackupTor')) {
+      final l$useBackupTor = useBackupTor;
+      result$data['useBackupTor'] = (l$useBackupTor as bool);
+    }
+    if (_$data.containsKey('continueInSameStorage')) {
+      final l$continueInSameStorage = continueInSameStorage;
+      result$data['continueInSameStorage'] = (l$continueInSameStorage as bool);
+    }
+    if (_$data.containsKey('dailyBackups')) {
+      final l$dailyBackups = dailyBackups;
+      result$data['dailyBackups'] = (l$dailyBackups as bool);
+    }
+    return result$data;
+  }
+
+  CopyWith$Input$ImportRestoreInput<Input$ImportRestoreInput> get copyWith =>
+      CopyWith$Input$ImportRestoreInput(this, (i) => i);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Input$ImportRestoreInput ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$settingsSnapshotId = settingsSnapshotId;
+    final lOther$settingsSnapshotId = other.settingsSnapshotId;
+    if (_$data.containsKey('settingsSnapshotId') !=
+        other._$data.containsKey('settingsSnapshotId')) {
+      return false;
+    }
+    if (l$settingsSnapshotId != lOther$settingsSnapshotId) {
+      return false;
+    }
+    final l$serviceSnapshotIds = serviceSnapshotIds;
+    final lOther$serviceSnapshotIds = other.serviceSnapshotIds;
+    if (_$data.containsKey('serviceSnapshotIds') !=
+        other._$data.containsKey('serviceSnapshotIds')) {
+      return false;
+    }
+    if (l$serviceSnapshotIds != null && lOther$serviceSnapshotIds != null) {
+      if (l$serviceSnapshotIds.length != lOther$serviceSnapshotIds.length) {
+        return false;
+      }
+      for (int i = 0; i < l$serviceSnapshotIds.length; i++) {
+        final l$serviceSnapshotIds$entry = l$serviceSnapshotIds[i];
+        final lOther$serviceSnapshotIds$entry = lOther$serviceSnapshotIds[i];
+        if (l$serviceSnapshotIds$entry != lOther$serviceSnapshotIds$entry) {
+          return false;
+        }
+      }
+    } else if (l$serviceSnapshotIds != lOther$serviceSnapshotIds) {
+      return false;
+    }
+    final l$usernames = usernames;
+    final lOther$usernames = other.usernames;
+    if (_$data.containsKey('usernames') !=
+        other._$data.containsKey('usernames')) {
+      return false;
+    }
+    if (l$usernames != null && lOther$usernames != null) {
+      if (l$usernames.length != lOther$usernames.length) {
+        return false;
+      }
+      for (int i = 0; i < l$usernames.length; i++) {
+        final l$usernames$entry = l$usernames[i];
+        final lOther$usernames$entry = lOther$usernames[i];
+        if (l$usernames$entry != lOther$usernames$entry) {
+          return false;
+        }
+      }
+    } else if (l$usernames != lOther$usernames) {
+      return false;
+    }
+    final l$useBackupTor = useBackupTor;
+    final lOther$useBackupTor = other.useBackupTor;
+    if (_$data.containsKey('useBackupTor') !=
+        other._$data.containsKey('useBackupTor')) {
+      return false;
+    }
+    if (l$useBackupTor != lOther$useBackupTor) {
+      return false;
+    }
+    final l$continueInSameStorage = continueInSameStorage;
+    final lOther$continueInSameStorage = other.continueInSameStorage;
+    if (_$data.containsKey('continueInSameStorage') !=
+        other._$data.containsKey('continueInSameStorage')) {
+      return false;
+    }
+    if (l$continueInSameStorage != lOther$continueInSameStorage) {
+      return false;
+    }
+    final l$dailyBackups = dailyBackups;
+    final lOther$dailyBackups = other.dailyBackups;
+    if (_$data.containsKey('dailyBackups') !=
+        other._$data.containsKey('dailyBackups')) {
+      return false;
+    }
+    if (l$dailyBackups != lOther$dailyBackups) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  int get hashCode {
+    final l$settingsSnapshotId = settingsSnapshotId;
+    final l$serviceSnapshotIds = serviceSnapshotIds;
+    final l$usernames = usernames;
+    final l$useBackupTor = useBackupTor;
+    final l$continueInSameStorage = continueInSameStorage;
+    final l$dailyBackups = dailyBackups;
+    return Object.hashAll([
+      _$data.containsKey('settingsSnapshotId')
+          ? l$settingsSnapshotId
+          : const {},
+      _$data.containsKey('serviceSnapshotIds')
+          ? l$serviceSnapshotIds == null
+                ? null
+                : Object.hashAll(l$serviceSnapshotIds.map((v) => v))
+          : const {},
+      _$data.containsKey('usernames')
+          ? l$usernames == null
+                ? null
+                : Object.hashAll(l$usernames.map((v) => v))
+          : const {},
+      _$data.containsKey('useBackupTor') ? l$useBackupTor : const {},
+      _$data.containsKey('continueInSameStorage')
+          ? l$continueInSameStorage
+          : const {},
+      _$data.containsKey('dailyBackups') ? l$dailyBackups : const {},
+    ]);
+  }
+}
+
+abstract class CopyWith$Input$ImportRestoreInput<TRes> {
+  factory CopyWith$Input$ImportRestoreInput(
+    Input$ImportRestoreInput instance,
+    TRes Function(Input$ImportRestoreInput) then,
+  ) = _CopyWithImpl$Input$ImportRestoreInput;
+
+  factory CopyWith$Input$ImportRestoreInput.stub(TRes res) =
+      _CopyWithStubImpl$Input$ImportRestoreInput;
+
+  TRes call({
+    String? settingsSnapshotId,
+    List<String>? serviceSnapshotIds,
+    List<String>? usernames,
+    bool? useBackupTor,
+    bool? continueInSameStorage,
+    bool? dailyBackups,
+  });
+}
+
+class _CopyWithImpl$Input$ImportRestoreInput<TRes>
+    implements CopyWith$Input$ImportRestoreInput<TRes> {
+  _CopyWithImpl$Input$ImportRestoreInput(this._instance, this._then);
+
+  final Input$ImportRestoreInput _instance;
+
+  final TRes Function(Input$ImportRestoreInput) _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? settingsSnapshotId = _undefined,
+    Object? serviceSnapshotIds = _undefined,
+    Object? usernames = _undefined,
+    Object? useBackupTor = _undefined,
+    Object? continueInSameStorage = _undefined,
+    Object? dailyBackups = _undefined,
+  }) => _then(
+    Input$ImportRestoreInput._({
+      ..._instance._$data,
+      if (settingsSnapshotId != _undefined)
+        'settingsSnapshotId': (settingsSnapshotId as String?),
+      if (serviceSnapshotIds != _undefined && serviceSnapshotIds != null)
+        'serviceSnapshotIds': (serviceSnapshotIds as List<String>),
+      if (usernames != _undefined && usernames != null)
+        'usernames': (usernames as List<String>),
+      if (useBackupTor != _undefined && useBackupTor != null)
+        'useBackupTor': (useBackupTor as bool),
+      if (continueInSameStorage != _undefined && continueInSameStorage != null)
+        'continueInSameStorage': (continueInSameStorage as bool),
+      if (dailyBackups != _undefined && dailyBackups != null)
+        'dailyBackups': (dailyBackups as bool),
+    }),
+  );
+}
+
+class _CopyWithStubImpl$Input$ImportRestoreInput<TRes>
+    implements CopyWith$Input$ImportRestoreInput<TRes> {
+  _CopyWithStubImpl$Input$ImportRestoreInput(this._res);
+
+  TRes _res;
+
+  call({
+    String? settingsSnapshotId,
+    List<String>? serviceSnapshotIds,
+    List<String>? usernames,
+    bool? useBackupTor,
+    bool? continueInSameStorage,
+    bool? dailyBackups,
+  }) => _res;
+}
+
 class Input$InitializeRepositoryInput {
   factory Input$InitializeRepositoryInput({
     required Enum$BackupProvider provider,
@@ -2979,6 +3274,7 @@ const possibleTypesMap = <String, Set<String>>{
   'MutationReturnInterface': {
     'ApiKeyMutationReturn',
     'AutoUpgradeSettingsMutationReturn',
+    'ImportSourceReturn',
     'DeviceApiTokenMutationReturn',
     'GenericBackupConfigReturn',
     'GenericJobMutationReturn',

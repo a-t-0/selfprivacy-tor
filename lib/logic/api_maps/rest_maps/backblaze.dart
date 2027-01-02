@@ -171,6 +171,17 @@ class BackblazeApi extends RestApiMap {
   Future<GenericResult<List<String>>> getBucketNames(
     final BackblazeApiAuth auth,
   ) async {
+    final result = await getBuckets(auth);
+    return GenericResult(
+      success: result.success,
+      code: result.code,
+      data: [for (final bucket in result.data) bucket.name],
+    );
+  }
+
+  Future<GenericResult<List<({String id, String name})>>> getBuckets(
+    final BackblazeApiAuth auth,
+  ) async {
     final endpoint = Uri.parse(auth.apiUrl);
     if (endpoint.scheme != 'https' ||
         !endpoint.host.endsWith('.backblazeb2.com') ||
@@ -193,7 +204,12 @@ class BackblazeApi extends RestApiMap {
         success: true,
         data: buckets
             .cast<Map<String, dynamic>>()
-            .map((final bucket) => bucket['bucketName'] as String)
+            .map(
+              (final bucket) => (
+                id: bucket['bucketId'] as String? ?? '',
+                name: bucket['bucketName'] as String,
+              ),
+            )
             .toList(),
       );
     } on DioException catch (error) {

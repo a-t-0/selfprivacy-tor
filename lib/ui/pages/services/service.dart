@@ -226,6 +226,21 @@ class _ServicePageState extends State<ServicePage> {
                 style: enabledTitleStyle,
               ),
             ),
+          if (service.canBeBackedUp && service.id == 'nextcloud')
+            ListTile(
+              iconColor: Theme.of(context).colorScheme.onSurface,
+              onTap: () => context.pushRoute(
+                BackupImportRoute(
+                  serviceId: service.id,
+                  serviceName: service.displayName,
+                ),
+              ),
+              leading: const Icon(Icons.cloud_download_outlined),
+              title: Text(
+                context.tr('backup_import.menu_title'),
+                style: enabledTitleStyle,
+              ),
+            ),
           ListTile(
             iconColor: Theme.of(context).colorScheme.onSurface,
             onTap: () =>

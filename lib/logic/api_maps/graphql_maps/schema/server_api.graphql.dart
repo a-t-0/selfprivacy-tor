@@ -26,6 +26,11 @@ class Fragment$basicMutationReturnFields {
           json,
         );
 
+      case "ImportSourceReturn":
+        return Fragment$basicMutationReturnFields$$ImportSourceReturn.fromJson(
+          json,
+        );
+
       case "DeviceApiTokenMutationReturn":
         return Fragment$basicMutationReturnFields$$DeviceApiTokenMutationReturn.fromJson(
           json,
@@ -184,6 +189,8 @@ extension UtilityExtension$Fragment$basicMutationReturnFields
       Fragment$basicMutationReturnFields$$AutoUpgradeSettingsMutationReturn,
     )
     autoUpgradeSettingsMutationReturn,
+    required _T Function(Fragment$basicMutationReturnFields$$ImportSourceReturn)
+    importSourceReturn,
     required _T Function(
       Fragment$basicMutationReturnFields$$DeviceApiTokenMutationReturn,
     )
@@ -246,6 +253,11 @@ extension UtilityExtension$Fragment$basicMutationReturnFields
         return autoUpgradeSettingsMutationReturn(
           this
               as Fragment$basicMutationReturnFields$$AutoUpgradeSettingsMutationReturn,
+        );
+
+      case "ImportSourceReturn":
+        return importSourceReturn(
+          this as Fragment$basicMutationReturnFields$$ImportSourceReturn,
         );
 
       case "DeviceApiTokenMutationReturn":
@@ -328,6 +340,8 @@ extension UtilityExtension$Fragment$basicMutationReturnFields
       Fragment$basicMutationReturnFields$$AutoUpgradeSettingsMutationReturn,
     )?
     autoUpgradeSettingsMutationReturn,
+    _T Function(Fragment$basicMutationReturnFields$$ImportSourceReturn)?
+    importSourceReturn,
     _T Function(
       Fragment$basicMutationReturnFields$$DeviceApiTokenMutationReturn,
     )?
@@ -377,6 +391,15 @@ extension UtilityExtension$Fragment$basicMutationReturnFields
           return autoUpgradeSettingsMutationReturn(
             this
                 as Fragment$basicMutationReturnFields$$AutoUpgradeSettingsMutationReturn,
+          );
+        } else {
+          return orElse();
+        }
+
+      case "ImportSourceReturn":
+        if (importSourceReturn != null) {
+          return importSourceReturn(
+            this as Fragment$basicMutationReturnFields$$ImportSourceReturn,
           );
         } else {
           return orElse();
@@ -992,6 +1015,171 @@ class _CopyWithStubImpl$Fragment$basicMutationReturnFields$$AutoUpgradeSettingsM
           TRes
         > {
   _CopyWithStubImpl$Fragment$basicMutationReturnFields$$AutoUpgradeSettingsMutationReturn(
+    this._res,
+  );
+
+  TRes _res;
+
+  call({int? code, String? message, bool? success, String? $__typename}) =>
+      _res;
+}
+
+class Fragment$basicMutationReturnFields$$ImportSourceReturn
+    implements Fragment$basicMutationReturnFields {
+  Fragment$basicMutationReturnFields$$ImportSourceReturn({
+    required this.code,
+    required this.message,
+    required this.success,
+    this.$__typename = 'ImportSourceReturn',
+  });
+
+  factory Fragment$basicMutationReturnFields$$ImportSourceReturn.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$code = json['code'];
+    final l$message = json['message'];
+    final l$success = json['success'];
+    final l$$__typename = json['__typename'];
+    return Fragment$basicMutationReturnFields$$ImportSourceReturn(
+      code: (l$code as int),
+      message: (l$message as String),
+      success: (l$success as bool),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final int code;
+
+  final String message;
+
+  final bool success;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$code = code;
+    _resultData['code'] = l$code;
+    final l$message = message;
+    _resultData['message'] = l$message;
+    final l$success = success;
+    _resultData['success'] = l$success;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$code = code;
+    final l$message = message;
+    final l$success = success;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$code, l$message, l$success, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Fragment$basicMutationReturnFields$$ImportSourceReturn ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$code = code;
+    final lOther$code = other.code;
+    if (l$code != lOther$code) {
+      return false;
+    }
+    final l$message = message;
+    final lOther$message = other.message;
+    if (l$message != lOther$message) {
+      return false;
+    }
+    final l$success = success;
+    final lOther$success = other.success;
+    if (l$success != lOther$success) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Fragment$basicMutationReturnFields$$ImportSourceReturn
+    on Fragment$basicMutationReturnFields$$ImportSourceReturn {
+  CopyWith$Fragment$basicMutationReturnFields$$ImportSourceReturn<
+    Fragment$basicMutationReturnFields$$ImportSourceReturn
+  >
+  get copyWith =>
+      CopyWith$Fragment$basicMutationReturnFields$$ImportSourceReturn(
+        this,
+        (i) => i,
+      );
+}
+
+abstract class CopyWith$Fragment$basicMutationReturnFields$$ImportSourceReturn<
+  TRes
+> {
+  factory CopyWith$Fragment$basicMutationReturnFields$$ImportSourceReturn(
+    Fragment$basicMutationReturnFields$$ImportSourceReturn instance,
+    TRes Function(Fragment$basicMutationReturnFields$$ImportSourceReturn) then,
+  ) = _CopyWithImpl$Fragment$basicMutationReturnFields$$ImportSourceReturn;
+
+  factory CopyWith$Fragment$basicMutationReturnFields$$ImportSourceReturn.stub(
+    TRes res,
+  ) = _CopyWithStubImpl$Fragment$basicMutationReturnFields$$ImportSourceReturn;
+
+  TRes call({int? code, String? message, bool? success, String? $__typename});
+}
+
+class _CopyWithImpl$Fragment$basicMutationReturnFields$$ImportSourceReturn<TRes>
+    implements
+        CopyWith$Fragment$basicMutationReturnFields$$ImportSourceReturn<TRes> {
+  _CopyWithImpl$Fragment$basicMutationReturnFields$$ImportSourceReturn(
+    this._instance,
+    this._then,
+  );
+
+  final Fragment$basicMutationReturnFields$$ImportSourceReturn _instance;
+
+  final TRes Function(Fragment$basicMutationReturnFields$$ImportSourceReturn)
+  _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? code = _undefined,
+    Object? message = _undefined,
+    Object? success = _undefined,
+    Object? $__typename = _undefined,
+  }) => _then(
+    Fragment$basicMutationReturnFields$$ImportSourceReturn(
+      code: code == _undefined || code == null ? _instance.code : (code as int),
+      message: message == _undefined || message == null
+          ? _instance.message
+          : (message as String),
+      success: success == _undefined || success == null
+          ? _instance.success
+          : (success as bool),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
+}
+
+class _CopyWithStubImpl$Fragment$basicMutationReturnFields$$ImportSourceReturn<
+  TRes
+>
+    implements
+        CopyWith$Fragment$basicMutationReturnFields$$ImportSourceReturn<TRes> {
+  _CopyWithStubImpl$Fragment$basicMutationReturnFields$$ImportSourceReturn(
     this._res,
   );
 

@@ -60,6 +60,9 @@ class PlatformAdapter {
     return 'Unidentified';
   }
 
+  static Future<String?> getClipboard() async =>
+      (await Clipboard.getData(Clipboard.kTextPlain))?.text;
+
   static Future<void> setClipboard(final String clipboardData) async {
     await Clipboard.setData(ClipboardData(text: clipboardData));
   }

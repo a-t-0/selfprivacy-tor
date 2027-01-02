@@ -9,6 +9,7 @@ import 'package:selfprivacy/logic/bloc/tokens/tokens_bloc.dart';
 import 'package:selfprivacy/logic/cubit/app_readiness/app_readiness_cubit.dart';
 import 'package:selfprivacy/logic/models/hive/backups_credential.dart';
 import 'package:selfprivacy/logic/models/provider_credential_reference.dart';
+import 'package:selfprivacy/ui/pages/backups/backup_choice.dart';
 import 'package:selfprivacy/ui/pages/backups/backup_details.dart';
 import 'package:selfprivacy/ui/router/router.dart';
 
@@ -55,6 +56,7 @@ void main() {
     final WidgetTester tester,
     final List<BackupsCredential> credentials, {
     final BackupsState state = const BackupsUninitialized(),
+    final Widget page = const BackupDetailsPage(),
   }) async {
     tester.view.physicalSize = const Size(1000, 900);
     tester.view.devicePixelRatio = 1;
@@ -97,18 +99,57 @@ void main() {
           BlocProvider<TokensBloc>.value(value: tokens),
           BlocProvider<AppReadinessCubit>.value(value: readiness),
         ],
-        child: router.wrap(const BackupDetailsPage()),
+        child: router.wrap(page),
       ),
     );
   }
 
+  Future<void> startNewBackup(
+    final WidgetTester tester,
+    final List<BackupsCredential> credentials,
+  ) async {
+    await pumpBackupDetails(
+      tester,
+      credentials,
+      page: const BackupChoicePage(),
+    );
+    await tester.tap(find.text('No, start a new backup'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Continue'));
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('asks first whether to restore a backup', (final tester) async {
+    await pumpBackupDetails(tester, [firstCredential]);
+    await tester.tap(find.text('Set up backup storage'));
+    await tester.pumpAndSettle();
+
+    expect(
+      verify(() => router.push<void>(captureAny())).captured.single,
+      isA<BackupChoiceRoute>(),
+    );
+    verifyNever(() => backups.add(any()));
+  });
+
+  testWidgets('opens the restore when the user has a backup', (
+    final tester,
+  ) async {
+    await pumpBackupDetails(tester, [], page: const BackupChoicePage());
+    await tester.tap(find.text('Yes, restore a backup'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Continue'));
+    await tester.pumpAndSettle();
+
+    expect(
+      verify(() => router.push<void>(captureAny())).captured.single,
+      isA<BackupImportRoute>(),
+    );
+  });
+
   testWidgets('opens the backup provider picker without a saved key', (
     final tester,
   ) async {
-    await pumpBackupDetails(tester, []);
-
-    await tester.tap(find.text('Add backups provider token'));
-    await tester.pumpAndSettle();
+    await startNewBackup(tester, []);
 
     final route =
         verify(() => router.push<void>(captureAny())).captured.single
@@ -118,9 +159,7 @@ void main() {
   });
 
   testWidgets('uses the only saved backup key directly', (final tester) async {
-    await pumpBackupDetails(tester, [firstCredential]);
-    await tester.tap(find.text('Set up backup storage'));
-    await tester.pumpAndSettle();
+    await startNewBackup(tester, [firstCredential]);
 
     final event =
         verify(() => backups.add(captureAny())).captured.single
@@ -150,9 +189,7 @@ void main() {
   testWidgets('uses the backup key selected in the dialog', (
     final tester,
   ) async {
-    await pumpBackupDetails(tester, [firstCredential, secondCredential]);
-    await tester.tap(find.text('Set up backup storage'));
-    await tester.pumpAndSettle();
+    await startNewBackup(tester, [firstCredential, secondCredential]);
 
     expect(find.text('0001…1234'), findsOneWidget);
     expect(find.text('0002…5678'), findsOneWidget);
@@ -172,24 +209,20 @@ void main() {
   testWidgets('cancelling the key dialog leaves setup available', (
     final tester,
   ) async {
-    await pumpBackupDetails(tester, [firstCredential, secondCredential]);
-    await tester.tap(find.text('Set up backup storage'));
-    await tester.pumpAndSettle();
+    await startNewBackup(tester, [firstCredential, secondCredential]);
 
     await tester.tap(find.text('Cancel'));
     await tester.pumpAndSettle();
 
     expect(find.text('0001…1234'), findsNothing);
-    expect(find.text('Set up backup storage'), findsOneWidget);
+    expect(find.text('No, start a new backup'), findsOneWidget);
     verifyNever(() => backups.add(any()));
   });
 
   testWidgets('ignores a key selected after the active server changes', (
     final tester,
   ) async {
-    await pumpBackupDetails(tester, [firstCredential, secondCredential]);
-    await tester.tap(find.text('Set up backup storage'));
-    await tester.pumpAndSettle();
+    await startNewBackup(tester, [firstCredential, secondCredential]);
     when(
       () => readiness.state,
     ).thenReturn(ServerConfigured(aServer(uuid: 'another-server')));

@@ -1,0 +1,77 @@
+# This fork (selfprivacy-over-alternative-nets): restoring from another server's backup. Operations of their own, not fields
+# of upstream's queries: an API without them refuses only these.
+
+fragment importSourceFields on ImportSourceInfo {
+  locationName
+  lastAutomaticBackup
+  backupInterval
+  isInUse
+  snapshots {
+    id
+    serviceId
+    serviceName
+    isKnownService
+    createdAt
+    reason
+    size
+  }
+}
+
+query ImportSource {
+  backup {
+    importSource {
+      ...importSourceFields
+    }
+  }
+}
+
+query ImportPreview($settingsSnapshotId: String!, $serviceSnapshotIds: [String!]!) {
+  backup {
+    importPreview(settingsSnapshotId: $settingsSnapshotId, serviceSnapshotIds: $serviceSnapshotIds) {
+      domain
+      torEnabled
+      isSameDomain
+      isSameTor
+      users {
+        username
+        foundIn
+        existsHere
+      }
+      unreadableServices
+      problems {
+        snapshotId
+        problem
+      }
+    }
+  }
+}
+
+mutation ConnectImportSource($repository: InitializeRepositoryInput!) {
+  backup {
+    connectImportSource(repository: $repository) {
+      ...basicMutationReturnFields
+      importSource {
+        ...importSourceFields
+      }
+    }
+  }
+}
+
+mutation DisconnectImportSource {
+  backup {
+    disconnectImportSource {
+      ...basicMutationReturnFields
+    }
+  }
+}
+
+mutation RestoreFromImportSource($plan: ImportRestoreInput!) {
+  backup {
+    restoreFromImportSource(plan: $plan) {
+      ...basicMutationReturnFields
+      job {
+        ...basicApiJobsFields
+      }
+    }
+  }
+}

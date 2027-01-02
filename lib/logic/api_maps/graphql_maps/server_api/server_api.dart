@@ -4,6 +4,7 @@ import 'package:graphql/client.dart';
 import 'package:selfprivacy/logic/api_maps/generic_result.dart';
 import 'package:selfprivacy/logic/api_maps/graphql_maps/graphql_api_map.dart';
 import 'package:selfprivacy/logic/api_maps/graphql_maps/graphql_transport.dart';
+import 'package:selfprivacy/logic/api_maps/graphql_maps/schema/backup_import.graphql.dart';
 import 'package:selfprivacy/logic/api_maps/graphql_maps/schema/backups.graphql.dart';
 import 'package:selfprivacy/logic/api_maps/graphql_maps/schema/disk_volumes.graphql.dart';
 import 'package:selfprivacy/logic/api_maps/graphql_maps/schema/logs.graphql.dart';
@@ -20,7 +21,9 @@ import 'package:selfprivacy/logic/api_maps/graphql_maps/server_api/server_mutati
 import 'package:selfprivacy/logic/api_maps/tls_policy.dart';
 import 'package:selfprivacy/logic/models/auto_upgrade_settings.dart';
 import 'package:selfprivacy/logic/models/backup.dart';
+import 'package:selfprivacy/logic/models/backup_import.dart';
 import 'package:selfprivacy/logic/models/credential_policy.dart';
+import 'package:selfprivacy/logic/models/hive/backblaze_bucket.dart';
 import 'package:selfprivacy/logic/models/hive/server_details.dart';
 import 'package:selfprivacy/logic/models/hive/server_domain.dart';
 import 'package:selfprivacy/logic/models/hive/user.dart';
@@ -42,6 +45,7 @@ import 'package:selfprivacy/logic/models/update_channels.dart';
 
 export 'package:selfprivacy/logic/api_maps/generic_result.dart';
 
+part 'backup_import_api.dart';
 part 'backups_api.dart';
 part 'jobs_api.dart';
 part 'server_actions_api.dart';
@@ -62,6 +66,7 @@ class ServerApi extends GraphQLApiMap
         ServicesApi,
         UsersApi,
         BackupsApi,
+        BackupImportApi,
         LogsApi,
         MonitoringApi,
         TorApi {

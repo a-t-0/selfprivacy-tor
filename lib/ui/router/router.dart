@@ -7,8 +7,11 @@ import 'package:selfprivacy/logic/models/hive/server.dart';
 import 'package:selfprivacy/logic/models/hive/user.dart';
 import 'package:selfprivacy/logic/models/provider_credential_reference.dart';
 import 'package:selfprivacy/logic/models/service.dart';
+import 'package:selfprivacy/ui/pages/backups/backup_choice.dart';
 import 'package:selfprivacy/ui/pages/backups/backup_details.dart';
+import 'package:selfprivacy/ui/pages/backups/backup_import/backup_import.dart';
 import 'package:selfprivacy/ui/pages/backups/backups_list.dart';
+import 'package:selfprivacy/ui/pages/backups/save_encryption_key.dart';
 import 'package:selfprivacy/ui/pages/devices/devices.dart';
 import 'package:selfprivacy/ui/pages/devices/new_device.dart';
 import 'package:selfprivacy/ui/pages/dns_details/dns_details.dart';
@@ -146,6 +149,9 @@ class RootRouter extends RootStackRouter {
             AutoRoute(page: DnsDetailsRoute.page),
             AutoRoute(page: BackupDetailsRoute.page),
             AutoRoute(page: BackupsListRoute.page),
+            AutoRoute(page: BackupChoiceRoute.page),
+            AutoRoute(page: BackupImportRoute.page),
+            AutoRoute(page: SaveEncryptionKeyRoute.page),
             AutoRoute(page: ServerStorageRoute.page),
             AutoRoute(page: ExtendingVolumeRoute.page),
             AutoRoute(page: ServerSettingsRoute.page),
@@ -222,6 +228,12 @@ String getRouteTitle(final String routeName) {
       return 'server.logs';
     case 'BackupDetailsRoute':
       return 'backup.card_title';
+    case 'BackupChoiceRoute':
+      return 'backup.card_title';
+    case 'BackupImportRoute':
+      return 'backup_import.title';
+    case 'SaveEncryptionKeyRoute':
+      return 'backup.backups_encryption_key';
     case 'BackupsListRoute':
       return 'backup.snapshots_title';
     case 'ServerStorageRoute':

@@ -95,6 +95,66 @@ type Backup {
   configuration: BackupConfiguration!
   allSnapshots: [SnapshotInfo!]!
   lastSlice: [SnapshotInfo!]!
+  importSource: ImportSourceInfo
+  importPreview(settingsSnapshotId: String!, serviceSnapshotIds: [String!]!): ImportPreview!
+}
+
+type ImportSnapshotInfo {
+  id: String!
+  serviceId: String!
+  serviceName: String!
+  isKnownService: Boolean!
+  createdAt: DateTime!
+  reason: BackupReason!
+  size: Float
+}
+
+type ImportSourceInfo {
+  provider: BackupProvider!
+  locationName: String!
+  snapshots: [ImportSnapshotInfo!]!
+  lastAutomaticBackup: DateTime
+  backupInterval: Int
+  isInUse: Boolean!
+}
+
+type ImportUser {
+  username: String!
+  foundIn: [String!]!
+  existsHere: Boolean!
+}
+
+type ImportServiceProblem {
+  snapshotId: String!
+  problem: String!
+}
+
+type ImportPreview {
+  domain: String
+  torEnabled: Boolean!
+  timezone: String
+  enabledServices: [String!]!
+  isSameDomain: Boolean!
+  isSameTor: Boolean!
+  users: [ImportUser!]!
+  unreadableServices: [String!]!
+  problems: [ImportServiceProblem!]!
+}
+
+type ImportSourceReturn implements MutationReturnInterface {
+  success: Boolean!
+  message: String!
+  code: Int!
+  importSource: ImportSourceInfo
+}
+
+input ImportRestoreInput {
+  settingsSnapshotId: String = null
+  serviceSnapshotIds: [String!]! = []
+  usernames: [String!]! = []
+  useBackupTor: Boolean! = false
+  continueInSameStorage: Boolean! = false
+  dailyBackups: Boolean! = false
 }
 
 type BackupConfiguration {
@@ -108,6 +168,9 @@ type BackupConfiguration {
 }
 
 type BackupMutations {
+  connectImportSource(repository: InitializeRepositoryInput!): ImportSourceReturn!
+  disconnectImportSource: GenericMutationReturn!
+  restoreFromImportSource(plan: ImportRestoreInput!): GenericJobMutationReturn!
   initializeRepository(repository: InitializeRepositoryInput!): GenericBackupConfigReturn!
   removeRepository: GenericBackupConfigReturn!
   setAutobackupPeriod(period: Int = null): GenericBackupConfigReturn!

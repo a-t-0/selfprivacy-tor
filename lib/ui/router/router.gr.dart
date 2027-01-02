@@ -142,6 +142,22 @@ class AppSettingsRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [BackupChoicePage]
+class BackupChoiceRoute extends PageRouteInfo<void> {
+  const BackupChoiceRoute({List<PageRouteInfo>? children})
+    : super(BackupChoiceRoute.name, initialChildren: children);
+
+  static const String name = 'BackupChoiceRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const BackupChoicePage();
+    },
+  );
+}
+
+/// generated route for
 /// [BackupDetailsPage]
 class BackupDetailsRoute extends PageRouteInfo<void> {
   const BackupDetailsRoute({List<PageRouteInfo>? children})
@@ -155,6 +171,70 @@ class BackupDetailsRoute extends PageRouteInfo<void> {
       return const BackupDetailsPage();
     },
   );
+}
+
+/// generated route for
+/// [BackupImportPage]
+class BackupImportRoute extends PageRouteInfo<BackupImportRouteArgs> {
+  BackupImportRoute({
+    String? serviceId,
+    String? serviceName,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         BackupImportRoute.name,
+         args: BackupImportRouteArgs(
+           serviceId: serviceId,
+           serviceName: serviceName,
+           key: key,
+         ),
+         initialChildren: children,
+       );
+
+  static const String name = 'BackupImportRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<BackupImportRouteArgs>(
+        orElse: () => const BackupImportRouteArgs(),
+      );
+      return WrappedRoute(
+        child: BackupImportPage(
+          serviceId: args.serviceId,
+          serviceName: args.serviceName,
+          key: args.key,
+        ),
+      );
+    },
+  );
+}
+
+class BackupImportRouteArgs {
+  const BackupImportRouteArgs({this.serviceId, this.serviceName, this.key});
+
+  final String? serviceId;
+
+  final String? serviceName;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'BackupImportRouteArgs{serviceId: $serviceId, serviceName: $serviceName, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! BackupImportRouteArgs) return false;
+    return serviceId == other.serviceId &&
+        serviceName == other.serviceName &&
+        key == other.key;
+  }
+
+  @override
+  int get hashCode => serviceId.hashCode ^ serviceName.hashCode ^ key.hashCode;
 }
 
 /// generated route for
@@ -651,6 +731,22 @@ class RootRoute extends PageRouteInfo<void> {
     name,
     builder: (data) {
       return WrappedRoute(child: const RootPage());
+    },
+  );
+}
+
+/// generated route for
+/// [SaveEncryptionKeyPage]
+class SaveEncryptionKeyRoute extends PageRouteInfo<void> {
+  const SaveEncryptionKeyRoute({List<PageRouteInfo>? children})
+    : super(SaveEncryptionKeyRoute.name, initialChildren: children);
+
+  static const String name = 'SaveEncryptionKeyRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const SaveEncryptionKeyPage();
     },
   );
 }

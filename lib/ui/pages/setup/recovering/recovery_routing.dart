@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -14,6 +16,7 @@ import 'package:selfprivacy/ui/pages/setup/recovering/recovery_confirm_dns.dart'
 import 'package:selfprivacy/ui/pages/setup/recovering/recovery_confirm_server.dart';
 import 'package:selfprivacy/ui/pages/setup/recovering/recovery_method_select.dart';
 import 'package:selfprivacy/ui/pages/setup/recovering/recovery_server_provider_connected.dart';
+import 'package:selfprivacy/ui/router/router.dart';
 
 @RoutePage()
 class RecoveryRoutingPage extends StatelessWidget {
@@ -54,7 +57,9 @@ class RecoveryRoutingPage extends StatelessWidget {
     return BlocListener<ServerInstallationCubit, ServerInstallationState>(
       listener: (final context, final state) {
         if (state is ServerInstallationFinished) {
+          final router = context.router;
           Navigator.of(context).popUntil((final route) => route.isFirst);
+          unawaited(router.push(const BackupChoiceRoute()));
         }
       },
       child: AnimatedSwitcher(

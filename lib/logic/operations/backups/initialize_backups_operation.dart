@@ -94,7 +94,38 @@ class InitializeBackupsOperation {
         result: result,
       ),
     );
-    return result;
+    return _switchOnDailyBackups(result);
+  }
+
+  /// This fork: storage without a schedule is never used. A schedule the user already has stays.
+  Future<ServerMutationResult<BackupConfiguration>> _switchOnDailyBackups(
+    final ServerMutationResult<BackupConfiguration> result,
+  ) async {
+    final config = result.payload.value;
+    if (result.outcome != ServerMutationOutcome.confirmed ||
+        config == null ||
+        !config.isInitialized ||
+        (config.autobackupPeriod?.inMinutes ?? 0) != 0 ||
+        !repository.commands.isAttached) {
+      return result;
+    }
+    final quotas = await repository.setAutobackupQuotas(
+      const AutobackupQuotas(
+        last: 3,
+        daily: 7,
+        weekly: 4,
+        monthly: 12,
+        yearly: 2,
+      ),
+    );
+    final period = await repository.setAutobackupPeriod(
+      period: const Duration(days: 1).inMinutes,
+    );
+    return [period, quotas, result].firstWhere(
+      (final change) =>
+          change.outcome == ServerMutationOutcome.confirmed &&
+          change.payload.value != null,
+    );
   }
 
   Future<BackblazeBucket> _prepare() async {

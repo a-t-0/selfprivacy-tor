@@ -8,6 +8,7 @@ import 'package:selfprivacy/logic/connection/cache/domain_store.dart';
 import 'package:selfprivacy/logic/connection/repositories/jobs_repository.dart';
 import 'package:selfprivacy/logic/connection/sync/server_command_coordinator.dart';
 import 'package:selfprivacy/logic/models/backup.dart';
+import 'package:selfprivacy/logic/models/backup_import.dart';
 import 'package:selfprivacy/logic/models/hive/backblaze_bucket.dart';
 import 'package:selfprivacy/logic/models/initialize_repository_input.dart';
 import 'package:selfprivacy/logic/models/json/server_job.dart';
@@ -112,9 +113,21 @@ class BackupsRepository {
     restore: true,
   );
 
+  /// This fork: restore from another server's backup. [changed]: what the app reads again when the job is done, which is
+  /// everything, as settings and users can change too.
+  Future<ServerMutationResult<ServerJob>> restoreFromImportSource(
+    final ImportPlan plan, {
+    required final Iterable<DomainStore<Object>> changed,
+  }) => _job(
+    (final api) => api.restoreFromImportSource(plan),
+    restore: true,
+    changed: changed,
+  );
+
   Future<ServerMutationResult<ServerJob>> _job(
     final Future<ServerMutationResult<ServerJob>> Function(ServerApi) send, {
     final bool restore = false,
+    final Iterable<DomainStore<Object>> changed = const [],
   }) => commands.mutate(
     domains: [store, jobs.store, if (restore) servicesStore],
     send: send,
@@ -125,7 +138,7 @@ class BackupsRepository {
       }
       jobs.applyConfirmed(
         job,
-        affectedDomains: [store, if (restore) servicesStore],
+        affectedDomains: [store, if (restore) servicesStore, ...changed],
       );
       return [jobs.store];
     },

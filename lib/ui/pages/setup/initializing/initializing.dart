@@ -69,7 +69,8 @@ class InitializingPage extends StatelessWidget {
       return BlocListener<ServerInstallationCubit, ServerInstallationState>(
         listener: (final context, final state) {
           if (cubit.state is ServerInstallationFinished) {
-            context.router.popUntilRoot();
+            final router = context.router..popUntilRoot();
+            unawaited(router.push(const BackupChoiceRoute()));
           }
         },
         child: Scaffold(

@@ -37,6 +37,7 @@ import 'package:selfprivacy/logic/models/update_channels.dart';
 import 'package:selfprivacy/logic/providers/providers_controller.dart';
 import 'package:selfprivacy/ui/molecules/cards/radio_selection_card.dart';
 import 'package:selfprivacy/ui/organisms/jobs/jobs_content.dart';
+import 'package:selfprivacy/ui/pages/backups/backup_choice.dart';
 import 'package:selfprivacy/ui/pages/more/about_application.dart';
 import 'package:selfprivacy/ui/pages/more/app_settings/app_settings.dart';
 import 'package:selfprivacy/ui/pages/more/console/console_page.dart';
@@ -336,6 +337,45 @@ void main() {
       }
     },
   );
+
+  testWidgets('the question about backups opens when the setup closes', (
+    final tester,
+  ) async {
+    tester.view.physicalSize = const Size(500, 1200);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final router = RootRouter(getIt<NavigationService>().navigatorKey);
+    try {
+      await pumpApp(tester, router);
+      await tester.runAsync(() async {
+        await resources.addServer(aServer());
+        await pumpEventQueue();
+      });
+      await tester.pump();
+      for (final setup in [
+        const InitializingRoute(),
+        const RecoveryRoutingRoute(),
+      ]) {
+        unawaited(router.push(setup));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 500));
+        expect(router.topRoute.name, setup.routeName);
+        // as both setup pages do it
+        router.popUntilRoot();
+        unawaited(router.push(const BackupChoiceRoute()));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 500));
+        expect(find.byType(BackupChoicePage), findsOneWidget);
+        await tester.tap(find.text('Decide later / don’t set up backups now'));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 500));
+        expect(find.byType(BackupChoicePage), findsNothing);
+      }
+    } finally {
+      await tester.pumpWidget(const SizedBox.shrink());
+      router.dispose();
+    }
+  });
 
   testWidgets('back from the recovery entry returns to the main shell', (
     final tester,
